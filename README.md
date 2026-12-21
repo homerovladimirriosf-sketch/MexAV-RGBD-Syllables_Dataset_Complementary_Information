@@ -33,3 +33,6 @@ The file SHA256SUMS list all the 114,030 files with their asociated 256 bits (64
 
 Participant Metadata file (ID, Sex, Age, Glasses, Facial Hair)
 A table inside a pdf file provides the information. 
+
+A suggested speaker-independent train, validation and test split, for machine learning.
+
