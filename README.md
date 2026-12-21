@@ -14,6 +14,19 @@ The Kinect v2 sensor was connected to a Dell G5 15 laptop. The data acquisition 
 
 To acquire data streams from Kinect V2 in MATLAB the following toolboxes, Support Packages and Drivers were used:  Image Acquisition Toolbox, The Image Acquisition Toolbox Support Package for Windows Sensor, and the Kinect for Windows Runtime 2.0. To correspond the depth and rgb images, “pcfromkinect” is used which is part of the Computer Vision Toolbox.
 
+The data was organized into directories named Unit_XX, where “XX” is replaced by the respective syllable. In each of these Unit_XX directories, there are subdirectories corresponding to the 10 participants (P1, P2, …, P10). Within each participant’s folder are subdirectories corresponding to the three repetitions that were recorded (labeled as TRIAL1, TRIAL2, and TRIAL3). And within each of these “TRIAL*” subfolders, the following data is available:
+
+A WAV file XX_Pi_TRIALj_audio.wav, corresponding to audio of syllable XX, performed by person Pi, during TRIALj: This is the audio file recorded for each audio-visual unit. It corresponds to three second of recording.
+
+mouth_crops: This is a folder containing 180 images in PNG format of the mouth region: 90 RGB color images and 90 depth images. The images correspond to 3 s of video recording at 30 frames per second using both the RGB and depth cameras of the Kinect v2 simultaneously.
+
+These images are of 256 x 256 pixels and were obtained by cropping the original RGB images (1920 x 1080 pixels) and the depth images (512 x 424 pixels) centred on the mouth area. This size of image was used since the mouth region is only a small part of the whole scene, and deep learning models such as Resnet use images of size 224x224 pixels.
+
+The image size side used here is a power of two, 256 = 2**8, which is convenient for many algorithms for image analysis. The naming of the files follows the notation XX_Pi_TRIALj_rgb_YY.png, XX_Pi_TRIALj_depth_YY.png for the images of Unit_XX, person Pi, TRIALj, “rgb” ending for the RGB images, and “depth” ending for the depth images.
+
+For example, for images of Unit A, Person1, TRIAL2, images number 35 are named A_P1_TRIAL2_rgb_35.png, and A_P1_TRIAL2_depth_35.png for the RGB and depth images respectively.  Since depth images have 16 bits per pixels, they should be visualized with an image viewer that can handle more than 8 bits per pixel for grayscale images. For Instance, ImageJ software which is used in medical and scientific applications will show correctly the images. Otherwise, in image visualizers such as Microsoft’s Windows Photos application, the image will appear completely black. 
+
+
 Complementary files in this repository:
 
 The file SHA256SUMS list all the 114,030 files with their asociated 256 bits (64 hexadecimal digits), results of hashing the content of each file using SHA256, this is to check the integrity of each file after download. In most cases, the simple view of the images, or playing the audio will be enough to check that the files are in good condition.  
