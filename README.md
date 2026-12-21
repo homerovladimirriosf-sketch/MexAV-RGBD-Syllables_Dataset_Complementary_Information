@@ -31,3 +31,5 @@ Complementary files in this repository:
 
 The file SHA256SUMS list all the 114,030 files with their asociated 256 bits (64 hexadecimal digits), results of hashing the content of each file using SHA256, this is to check the integrity of each file after download. In most cases, the simple view of the images, or playing the audio will be enough to check that the files are in good condition.  
 
+Participant Metadata file (ID, Sex, Age, Glasses, Facial Hair)
+A table inside a pdf file provides the information. 
